@@ -1,5 +1,6 @@
 import express from "express"
 import dotenv from "dotenv"
+import connectDb from "./utils/connectDb.js"
 dotenv.config()
 
 const PORT = process.env.PORT || 5000
@@ -11,5 +12,5 @@ app.get("/",(req,res)=>{
 });
 app.listen(PORT,()=>{
     console.log(`✅ Server Running on Port ${PORT} `);
-    
+    connectDb();
 })
